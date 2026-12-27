@@ -2,6 +2,7 @@
 <html lang="en">
     <head>
         <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Zekai Wu</title>
         <style>
             body {
@@ -11,6 +12,74 @@
                 max-width: 800px;
                 padding: 1rem;
                 margin: 0 auto;
+            }
+            .contents {
+                position: fixed;
+                top: 20vh;
+                right: calc(50% + 400px + 2.5rem);
+                width: 8rem;
+                display: flex;
+                flex-direction: column;
+            }
+            .contents a {
+                padding: 0.35rem 0 0.35rem 0.9rem;
+                border-left: 2px solid #d6d1be;
+                color: #595648;
+                text-decoration: none;
+                white-space: nowrap;
+            }
+            .contents a:hover {
+                text-decoration: underline;
+            }
+            .contents a[aria-current="location"] {
+                border-color: currentColor;
+                color: #0000aa;
+                font-weight: bold;
+            }
+            .container > div[id] {
+                scroll-margin-top: 4rem;
+            }
+            /* Keep the last two anchors distinct when all details are collapsed. */
+            @media screen {
+                #more-about-me {
+                    min-height: calc(100vh - min(25vh, 15rem) - 5rem);
+                }
+            }
+            @media (max-width: 1150px) {
+                .contents {
+                    position: sticky;
+                    top: 0;
+                    right: auto;
+                    width: auto;
+                    z-index: 1;
+                    flex-direction: row;
+                    justify-content: center;
+                    gap: 1.25rem;
+                    background: inherit;
+                    border-bottom: 1px solid #d6d1be;
+                }
+                .contents a {
+                    padding: 0.55rem 0;
+                    border-left: 0;
+                    border-bottom: 2px solid transparent;
+                }
+            }
+            @media (max-width: 480px) {
+                .contents {
+                    gap: 0.8rem;
+                    font-size: 0.9rem;
+                }
+                .container {
+                    overflow-wrap: anywhere;
+                }
+                .twocol {
+                    flex-wrap: wrap;
+                }
+            }
+            @media print {
+                .contents {
+                    display: none;
+                }
             }
             .indented {
                 padding-left: 15pt;
@@ -70,6 +139,11 @@
     </head>
 
     <body style="background-color:rgb(248, 244, 227)">
+        <nav class="contents" aria-label="On this page">
+            <a href="#publications">Publications</a>
+            <a href="#service">Service</a>
+            <a href="#more-about-me">More About Me</a>
+        </nav>
         <div class="container">
             <h1>Zekai Wu</h1>
             <div>
@@ -102,8 +176,6 @@
                     <li> <span class="mono">[Personal] thecandyore (at) gmail.com</span> </li>
                 </ul>
             </div>
-
-            <h3><a href="ai-written/index.html">AI-Written Notes</a></h3>
 
             <div id="publications">
                 <h2>Publications</h2>
@@ -171,9 +243,11 @@
                         [<a href="https://arxiv.org/abs/2404.18132" class="mono">Arxiv</a>]
                     </p>
                 </section>
+
+                <h3><a href="ai-written/index.html">AI-Written Notes</a></h3>
             </div>
 
-            <div>
+            <div id="service">
                 <h2>Service</h2>
 
                 <h3>Conference Services</h3>
@@ -192,7 +266,7 @@
                 </ul>
             </div>
 
-            <div>
+            <div id="more-about-me">
                 <h2>More About Me</h2>
 
                 <details>
@@ -287,6 +361,28 @@
             }
             filterPublications(filters.querySelector('[aria-pressed="true"]'));
             filters.hidden = false;
+
+            const links = Array.from(document.querySelectorAll('.contents a'));
+            const sections = links.map(link => document.querySelector(link.hash));
+            let currentLink;
+
+            function updateContents() {
+                const readingLine = Math.min(280, Math.max(80, window.innerHeight * 0.3));
+                const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+                const index = atBottom
+                    ? sections.length - 1
+                    : sections.findLastIndex(section => section.getBoundingClientRect().top <= readingLine);
+                if (currentLink === links[index]) return;
+
+                currentLink?.removeAttribute('aria-current');
+                currentLink = links[index];
+                currentLink?.setAttribute('aria-current', 'location');
+            }
+
+            window.addEventListener('scroll', updateContents, { passive: true });
+            window.addEventListener('resize', updateContents);
+            new ResizeObserver(updateContents).observe(document.querySelector('.container'));
+            updateContents();
         </script>
     </body>
 </html>
