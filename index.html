@@ -41,6 +41,25 @@
                 font-weight: normal;
                 color: #555;
             }
+            .publication-filters {
+                margin-top: -0.75rem;
+                color: #666;
+            }
+            .publication-filters button {
+                background: none;
+                border: 0;
+                padding: 0.15em 0;
+                font: inherit;
+                color: #0000ee;
+                text-decoration: underline;
+                text-underline-offset: 0.15em;
+                cursor: pointer;
+            }
+            .publication-filters button[aria-pressed="true"] {
+                color: #000;
+                font-weight: bold;
+                text-decoration: none;
+            }
             .last-updated {
                 margin-top: 2rem;
                 font-size: 0.9em;
@@ -86,66 +105,72 @@
 
             <h3><a href="ai-written/index.html">AI-Written Notes</a></h3>
 
-            <div>
+            <div id="publications">
                 <h2>Publications</h2>
+                <div class="publication-filters" role="group" aria-label="Filter publications" hidden>
+                    <button type="button" value="all" aria-pressed="false">All</button> &middot;
+                    <button type="button" value="selected" aria-pressed="true">Selected</button> &middot;
+                    <button type="button" value="theoretical" aria-pressed="false">Theoretical</button> &middot;
+                    <button type="button" value="empirical" aria-pressed="false">Empirical</button> &middot;
+                    <button type="button" value="fair-division" aria-pressed="false">Fair Division</button> &middot;
+                    <button type="button" value="machine-learning" aria-pressed="false">Machine Learning</button>
+                </div>
                 <p>
+                    * Corresponding author.<br>
                     &dagger; Authors are listed alphabetically by surname, following
-                        <a href="https://www.ams.org/learning-careers/leaders/CultureStatement04.pdf">a convention in theoretical research</a>.<br>
-                    * Corresponding author.
+                        <a href="https://www.ams.org/learning-careers/leaders/CultureStatement04.pdf">a convention in theoretical research</a>.
                 </p>
-                <!-- <p class="indented">
-                    <strong></strong><br>
-                    <br>
-                    <strong></strong>  <br>
-                    [<a href="" class="mono">Arxiv</a>]
-                </p> -->
-                <h3>Manuscripts</h3>
-                <p class="indented">
-                    <strong>A Complete Landscape of EFX Allocations on Graphs: Goods, Chores and Mixed Manna</strong><br>
-                    Bo Li, Minming Li, Tianze Wei, <strong>Zekai Wu</strong><sup>&dagger;</sup>, Yu Zhou<br>
-                    <!-- <strong></strong>  <br> -->
-                    [<a href="https://arxiv.org/abs/2409.03594" class="mono">Arxiv</a>]
-                </p>
+                <section>
+                    <h3>Manuscripts</h3>
+                    <p class="indented" data-tags="theoretical fair-division">
+                        <strong>A Complete Landscape of EFX Allocations on Graphs: Goods, Chores and Mixed Manna</strong><br>
+                        Bo Li, Minming Li, Tianze Wei, <strong>Zekai Wu</strong><sup>&dagger;</sup>, Yu Zhou<br>
+                        <!-- <strong></strong>  <br> -->
+                        [<a href="https://arxiv.org/abs/2409.03594" class="mono">Arxiv</a>]
+                    </p>
+                </section>
 
-                <h3>Refereed Conference Proceedings</h3>
-                <p class="indented">
-                    <strong>Strengthening PROP1 Without Increasing the Price of Fairness</strong><br>
-                    Tiantian Li, Ankang Sun, <strong>Zekai Wu</strong><sup>*&dagger;</sup><br>
-                    <strong>AAMAS</strong> 2027
-                </p>
-                <p class="indented">
-                    <strong>A Complete Landscape for Fair and Efficient Completion of Indivisible Chores</strong><br>
-                    <strong>Zekai Wu</strong>, Chenhao Wang, Yu Zhou<br>
-                    <strong>AAMAS</strong> 2027 (Findings)
-                </p>
-                <p class="indented">
-                    <strong>Fair and Efficient Allocation of Indivisible Goods with Large Language Models</strong><br>
-                    Nguyen T Thach, <strong>Zekai Wu</strong><sup>*</sup>, Hau Chan<br>
-                    <strong>AAMAS</strong> 2027 (Findings)
-                </p>
-                <p class="indented">
-                    <strong>Relevance Meets Coherence: Fair Division of Multimodal Objects</strong><br>
-                    <strong>Zekai Wu</strong>, Shengxin Liu, Bo Li<br>
-                    <strong>AAAI</strong> 2027 <br>
-                </p>
-                <p class="indented">
-                    <strong>Asymptotic Subsidies for Envy-Free Allocation</strong><br>
-                    <strong>Zekai Wu</strong><br>
-                    <strong>IJTCS-FAW</strong> 2026 <br>
-                    [<a href="https://arxiv.org/abs/2610.10272" class="mono">Arxiv</a>]
-                </p>
-                <p class="indented">
-                    <strong>IDInit: A Universal and Stable Initialization Method for Neural Network Training</strong><br>
-                    Yu Pan, Chaozheng Wang, <strong>Zekai Wu</strong>, Qifan Wang, Min Zhang, Zenglin Xu<br>
-                    <strong>ICLR</strong> 2025 <br>
-                    [<a href="https://arxiv.org/abs/2503.04626" class="mono">Arxiv</a>]
-                </p>
-                <p class="indented">
-                    <strong>Allocating Mixed Goods with Customized Fairness and Indivisibility Ratio</strong><br>
-                    Bo Li, Zihao Li, Shengxin Liu, <strong>Zekai Wu</strong><sup>&dagger;</sup><br>
-                    <strong>IJCAI</strong> 2024 <br>
-                    [<a href="https://arxiv.org/abs/2404.18132" class="mono">Arxiv</a>]
-                </p>
+                <section>
+                    <h3>Refereed Conference Proceedings</h3>
+                    <p class="indented" data-tags="theoretical fair-division">
+                        <strong>Strengthening PROP1 Without Increasing the Price of Fairness</strong><br>
+                        Tiantian Li, Ankang Sun, <strong>Zekai Wu</strong><sup>*&dagger;</sup><br>
+                        <strong>AAMAS</strong> 2027
+                    </p>
+                    <p class="indented" data-tags="theoretical fair-division">
+                        <strong>A Complete Landscape for Fair and Efficient Completion of Indivisible Chores</strong><br>
+                        <strong>Zekai Wu</strong>, Chenhao Wang, Yu Zhou<br>
+                        <strong>AAMAS</strong> 2027 (Findings)
+                    </p>
+                    <p class="indented" data-tags="selected empirical fair-division">
+                        <strong>Fair and Efficient Allocation of Indivisible Goods with Large Language Models</strong><br>
+                        Nguyen T Thach, <strong>Zekai Wu</strong><sup>*</sup>, Hau Chan<br>
+                        <strong>AAMAS</strong> 2027 (Findings)
+                    </p>
+                    <p class="indented" data-tags="selected theoretical fair-division">
+                        <strong>Relevance Meets Coherence: Fair Division of Multimodal Objects</strong><br>
+                        <strong>Zekai Wu</strong>, Shengxin Liu, Bo Li<br>
+                        <strong>AAAI</strong> 2027 <br>
+                    </p>
+                    <p class="indented" data-tags="selected theoretical fair-division">
+                        <strong>Asymptotic Subsidies for Envy-Free Allocation</strong><br>
+                        <strong>Zekai Wu</strong><br>
+                        <strong>IJTCS-FAW</strong> 2026 <br>
+                        [<a href="https://arxiv.org/abs/2610.10272" class="mono">Arxiv</a>]
+                    </p>
+                    <p class="indented" data-tags="selected theoretical empirical machine-learning">
+                        <strong>IDInit: A Universal and Stable Initialization Method for Neural Network Training</strong><br>
+                        Yu Pan, Chaozheng Wang, <strong>Zekai Wu</strong>, Qifan Wang, Min Zhang, Zenglin Xu<br>
+                        <strong>ICLR</strong> 2025 <br>
+                        [<a href="https://arxiv.org/abs/2503.04626" class="mono">Arxiv</a>]
+                    </p>
+                    <p class="indented" data-tags="selected theoretical fair-division">
+                        <strong>Allocating Mixed Goods with Customized Fairness and Indivisibility Ratio</strong><br>
+                        Bo Li, Zihao Li, Shengxin Liu, <strong>Zekai Wu</strong><sup>&dagger;</sup><br>
+                        <strong>IJCAI</strong> 2024 <br>
+                        [<a href="https://arxiv.org/abs/2404.18132" class="mono">Arxiv</a>]
+                    </p>
+                </section>
             </div>
 
             <div>
@@ -240,5 +265,28 @@
                 Last updated: <time datetime="2026-12-27">December 27, 2026</time>
             </footer>
         </div>
+        <script>
+            const publications = document.getElementById('publications');
+            const filters = publications.querySelector('.publication-filters');
+            const buttons = filters.querySelectorAll('button');
+
+            function filterPublications(button) {
+                for (const option of buttons) {
+                    option.setAttribute('aria-pressed', option === button);
+                }
+                for (const paper of publications.querySelectorAll('[data-tags]')) {
+                    paper.hidden = button.value !== 'all' && !paper.dataset.tags.split(' ').includes(button.value);
+                }
+                for (const group of publications.querySelectorAll('section')) {
+                    group.hidden = !group.querySelector('[data-tags]:not([hidden])');
+                }
+            }
+
+            for (const button of buttons) {
+                button.addEventListener('click', () => filterPublications(button));
+            }
+            filterPublications(filters.querySelector('[aria-pressed="true"]'));
+            filters.hidden = false;
+        </script>
     </body>
 </html>
